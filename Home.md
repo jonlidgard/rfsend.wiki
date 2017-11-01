@@ -86,9 +86,6 @@ Finally the last 2 tri-state bits are the socket state - ON or OFF.
 Each tri-state bit is represented by 2 binary bits. So 24 binary bits
 form each code.
 
-Using a binary to decimal converter, the 'OFF' code for socket 1 is:
-000100000101010100111100 = 107396
-
 For more information google the datasheet for the PT2260 chip used in the
 transmitter fob.
 
@@ -96,6 +93,6 @@ transmitter fob.
 The Mercury switches use a short pulse duration of 180us.
 So, based on codes from the above table
 
-```sudo rfsend -t180 107396``` will turn off socket 1
+```sudo rfsend -t180 -b 000100000101010100111100``` will turn off socket 1
 
 ```sudo rfsend -t180 107387``` will turn on socket 1
