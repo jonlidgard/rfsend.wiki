@@ -86,6 +86,9 @@ Finally the last 2 tri-state bits are the socket state - ON or OFF.
 Each tri-state bit is represented by 2 binary bits. So 24 binary bits
 form each code.
 
+I used an oscilloscope to decode the signals but you could also use an Arduino
+with a cheap receiver module and the rc-switch library.
+
 For more information google the datasheet for the PT2260 chip used in the
 transmitter fob.
 
