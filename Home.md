@@ -1,12 +1,12 @@
 # rfsend
 Control RF Switches such as these ones by Mercury via the Beaglebone PRU.
 
-![Mercury RC5 Switch](/images/rc5.jpg)
+![Mercury RC5](https://github.com/jonlidgard/rfsend/blob/master/images/rc5.jpg)
 
 As well as your Beaglebone you will need a cheap 433mhz transmitter. Ebay is a good
 source.
 
-![Transmitter](/images/tx.jpg)
+![Transmitter](https://github.com/jonlidgard/rfsend/blob/master/images/tx.jpg)
 
 Connections:
 * Vcc to P9.07 (+5v SYS)
@@ -75,7 +75,7 @@ Now ```cat /sys/devices/platform/bone_capemgr/slots``` - You should now see some
 
 ## Sending the codes
  
-![Code Table](/images/codes.png)
+![Code Table](https://github.com/jonlidgard/rfsend/blob/master/images/codes.png)
 
 The code table above shows the binary code used to control my switches.
 The code consists of 12 tri-state bits and a sync bit.
@@ -99,4 +99,3 @@ So, based on codes from the above table
 ```sudo rfsend -t180 107396``` will turn off socket 1
 
 ```sudo rfsend -t180 107387``` will turn on socket 1
-
