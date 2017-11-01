@@ -90,6 +90,7 @@ WantedBy=multi-user.target
 Save it as /etc/systemd/system/config-pin.service
 Enable with ```systemctl enable config-pin.service```
 
+Alternatively you could create a custom overlay instead of using cape-universal.
 
 ## Sending the codes
  
