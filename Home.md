@@ -70,7 +70,25 @@ Now ```cat /sys/devices/platform/bone_capemgr/slots``` - You should now see some
  Finally, connect the P8.11 pin to PRU0 with ```config-pin P8.11 pruout```
  If you don't have the config-pin script installed you can use this instead
  ```sudo sh -c "echo pruout > /sys/devices/platform/ocp/ocp\:P8_11_pinmux/state"```
-(You might want to add that to a bootup script so the pin mode survives reboots.)
+
+You will probably want to add that as a boot script so it survives reboots so create
+a text file with the following:
+
+```
+[Unit]
+Description=Connect P8.11 to pru for rfsend command 
+After=capemgr.service
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c "echo pruout > /sys/devices/platform/ocp/ocp:P8_11_pinmux/state"
+
+[Install]
+WantedBy=multi-user.target
+```
+
+Save it as /etc/systemd/system/config-pin.service
+Enable with ```systemctl enable config-pin.service```
 
 
 ## Sending the codes
